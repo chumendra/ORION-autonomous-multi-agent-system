@@ -35,11 +35,11 @@ class Settings:
 def get_settings() -> Settings:
     """Load settings from environment variables with safe defaults."""
     load_dotenv(BASE_DIR / ".env", override=False)
-    workspace_dir = Path(
-        os.getenv("ORION_WORKSPACE_DIR", str(BASE_DIR / "workspace"))
-    ).resolve()
+default_workspace = "/tmp/workspace" if os.getenv("VERCEL") else str(BASE_DIR / "workspace")
+    default_db = "/tmp/orion.db" if os.getenv("VERCEL") else str(BASE_DIR / "orion.db")
+    workspace_dir = Path(os.getenv("ORION_WORKSPACE_DIR", default_workspace)).resolve()
     workspace_dir.mkdir(parents=True, exist_ok=True)
-    db_path = Path(os.getenv("ORION_DB_PATH", str(BASE_DIR / "orion.db"))).resolve()
+    db_path = Path(os.getenv("ORION_DB_PATH", default_db)).resolve()
     return Settings(
         base_dir=BASE_DIR,
         workspace_dir=workspace_dir,
